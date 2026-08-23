@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#2563eb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="求职作战台">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white'%3E🎯%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<title>求职作战台 · 不做大头兵</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1f2937; --sub:#6b7280; --line:#e5e7eb;
+  --pri:#2563eb; --pri-soft:#eff6ff; --acc:#f97316; --acc-soft:#fff7ed;
+  --ok:#10b981; --ok-soft:#ecfdf5; --warn:#f59e0b; --warn-soft:#fffbeb;
+  --bad:#ef4444; --bad-soft:#fef2f2; --vio:#7c3aed; --vio-soft:#f5f3ff;
+  --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#3b82f6 100%);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 0 64px;position:relative}
+header .wrap{position:relative;z-index:1}
+.head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-size:26px;font-weight:800;letter-spacing:.5px}
+.motto{opacity:.85;font-size:13px;margin-top:4px}
+.head-stats{display:flex;gap:10px;flex-wrap:wrap}
+.hstat{background:rgba(255,255,255,.14);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:8px 14px;text-align:center;min-width:86px}
+.hstat b{display:block;font-size:22px;font-weight:800}
+.hstat span{font-size:11px;opacity:.85}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:-34px;border-radius:14px 14px 0 0;box-shadow:var(--shadow)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 8px}
+nav a{display:flex;align-items:center;gap:5px;padding:13px 14px;font-size:14px;color:var(--sub);text-decoration:none;white-space:nowrap;border-bottom:2.5px solid transparent;font-weight:600}
+nav a:hover{color:var(--pri)}
+nav a.on{color:var(--pri);border-bottom-color:var(--pri)}
+main{padding:20px 0}
+section{margin-bottom:26px;display:none}
+section.page-active{display:block}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.sec-head h2{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sec-head .tip{font-size:12px;color:var(--sub)}
+.spacer{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.today-hero{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center}
+@media(max-width:640px){.today-hero{grid-template-columns:1fr;text-align:center}}
+.ring-box{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ring{position:relative;width:140px;height:140px}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .num b{font-size:28px;font-weight:800;color:var(--pri)}
+.ring .num span{font-size:11px;color:var(--sub)}
+.habits{display:flex;flex-direction:column;gap:8px}
+.habit{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fafbfd;transition:.15s}
+.habit.done{background:var(--ok-soft);border-color:#a7f3d0}
+.habit input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok);cursor:pointer;flex-shrink:0}
+.habit .hname{flex:1;font-size:14px;font-weight:600}
+.habit.done .hname{color:#047857;text-decoration:line-through;text-decoration-color:#6ee7b7}
+.habit .del{color:#cbd5e1;cursor:pointer;font-size:15px;border:none;background:none}
+.habit .del:hover{color:var(--bad)}
+.add-habit{display:flex;gap:8px;margin-top:8px}
+.quoteline{margin-top:12px;padding:10px 14px;background:var(--acc-soft);border:1px dashed #fdba74;border-radius:10px;font-size:13px;color:#9a3412}
+.quick-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.qn-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:.15s}
+.qn-card:hover{border-color:var(--pri);transform:translateY(-2px)}
+.qn-icon{font-size:22px}
+.qn-name{font-size:13px;font-weight:700;margin-top:4px}
+.qn-sub{font-size:11px;color:var(--sub)}
+.countdown{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+.countdown b{color:var(--acc);font-size:16px}
+input[type=text],input[type=date],input[type=number],select,textarea{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink);outline:none;width:100%;-webkit-appearance:none;appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+textarea{resize:vertical;min-height:60px}
+.btn{border:none;border-radius:9px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:hover{background:#1d4ed8}
+.btn-acc{background:var(--acc);color:#fff}
+.btn-acc:hover{background:#ea580c}
+.btn-ghost{background:#fff;color:var(--sub);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--pri);border-color:var(--pri)}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:7px}
+.btn-xs{padding:3px 8px;font-size:11px;border-radius:6px}
+.form-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.form-row>label{font-size:12px;color:var(--sub);font-weight:600;flex-shrink:0}
+.field{display:flex;flex-direction:column;gap:4px;min-width:110px;flex:1}
+.field label{font-size:12px;color:var(--sub);font-weight:600}
+.proj{position:relative}
+.proj .prio-dot{position:absolute;top:14px;right:14px}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+.t-high{background:var(--bad-soft);color:#b91c1c}
+.t-mid{background:var(--warn-soft);color:#b45309}
+.t-low{background:var(--ok-soft);color:#047857}
+.t-type{background:var(--vio-soft);color:#6d28d9}
+.pname{font-size:15px;font-weight:800;margin-right:64px}
+.resume-val{margin:8px 0;padding:8px 10px;background:var(--pri-soft);border-left:3px solid var(--pri);border-radius:0 8px 8px 0;font-size:12.5px;color:#1e40af}
+.resume-val b{display:block;font-size:11px;opacity:.7;margin-bottom:2px}
+.prog-wrap{margin:10px 0 4px}
+.prog-bar{height:9px;background:#eef2f7;border-radius:99px;overflow:hidden}
+.prog-in{height:100%;border-radius:99px;transition:width .3s}
+.prog-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:4px}
+.prog-auto{color:var(--pri);font-weight:600}
+.mini-act{font-size:12.5px;color:var(--sub);background:#fafbfd;border:1px dashed var(--line);border-radius:8px;padding:6px 10px;margin-top:8px}
+.mini-act b{color:var(--ink)}
+.pctrl{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.deadline-tag{font-size:12px;font-weight:700}
+.dl-ok{color:var(--ok)} .dl-near{color:var(--warn)} .dl-over{color:var(--bad)}
+.subtasks{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.subtask{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;background:#fafbfd}
+.subtask-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sts{font-size:11px;font-weight:700;border-radius:6px;padding:3px 8px;border:1px solid var(--line);cursor:pointer;font-family:inherit}
+.pstat{display:inline-flex;align-items:center;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px}
+.pst-done{background:var(--ok-soft);color:#047857}
+.pst-normal{background:var(--pri-soft);color:#1e40af}
+.pst-behind,.pst-overdue{background:var(--bad-soft);color:#b91c1c}
+.pst-pending,.pst-noschedule{background:#f3f4f6;color:#6b7280}
+.pexp{font-size:11px;color:var(--bad);font-weight:600}
+.t-behind{background:var(--bad-soft);color:#b91c1c}
+.subtask.st-behind{border-color:#fecaca;background:var(--bad-soft)}
+.sts-not_started{background:#f3f4f6;color:#6b7280;border-color:#d1d5db}
+.sts-in_progress{background:var(--pri-soft);color:#1e40af;border-color:#bfdbfe}
+.sts-completed{background:var(--ok-soft);color:#047857;border-color:#a7f3d0}
+.sts-behind{background:var(--bad-soft);color:#b91c1c;border-color:#fecaca}
+.sts-blocked{background:var(--warn-soft);color:#b45309;border-color:#fde68a}
+.stask-name{flex:1;font-size:13px;font-weight:600}
+.stask-dates{font-size:11px;color:var(--sub)}
+.stask-note{font-size:12px;color:var(--sub);margin-top:4px;font-style:italic}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}
+.stat-mini{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;box-shadow:var(--shadow)}
+.stat-mini b{display:block;font-size:21px;font-weight:800;color:var(--pri)}
+.stat-mini span{font-size:11.5px;color:var(--sub)}
+.app-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin-bottom:10px;box-shadow:var(--shadow)}
+.app-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.app-co{font-size:15px;font-weight:800}
+.app-pos{font-size:13px;color:var(--sub)}
+.st{font-size:11px;font-weight:700;border-radius:999px;padding:2px 10px}
+.st-wait{background:#f3f4f6;color:#4b5563}
+.st-sent{background:var(--pri-soft);color:#1e40af}
+.st-test{background:var(--vio-soft);color:#6d28d9}
+.st-interview{background:var(--warn-soft);color:#b45309}
+.st-offer{background:var(--ok-soft);color:#047857}
+.st-reject{background:var(--bad-soft);color:#b91c1c}
+.fit-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fit{font-size:11px;border-radius:6px;padding:2px 8px;font-weight:600}
+.fit.yes{background:var(--ok-soft);color:#047857}
+.fit.no{background:#f3f4f6;color:#9ca3af;text-decoration:line-through}
+.app-meta{font-size:12.5px;color:var(--sub);margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
+.app-next{margin-top:8px;font-size:13px;padding:7px 10px;border-radius:8px;background:var(--warn-soft);color:#92400e}
+.app-note{margin-top:6px;font-size:12.5px;color:var(--sub);font-style:italic}
+.app-ops{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.app-ops select{width:auto;padding:4px 8px;font-size:12px}
+.week-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.week-grid{grid-template-columns:1fr}}
+.weekbar{height:12px;background:#eef2f7;border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.weekbar>div{height:100%;border-radius:99px}
+.crit{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:8px}
+.crit input{width:17px;height:17px;accent-color:var(--ok);margin-top:2px;cursor:pointer;flex-shrink:0}
+.crit .ct{flex:1}
+.crit .cn{font-size:14px;font-weight:700}
+.crit .cd{font-size:12px;color:var(--sub)}
+.offer-eval{margin-top:6px;padding:10px 12px;background:var(--ok-soft);border-radius:10px;font-size:13px;color:#065f46}
+.iv-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin-bottom:10px;box-shadow:var(--shadow)}
+.iv-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.iv-co{font-size:15px;font-weight:800}
+.iv-round{font-size:11px;font-weight:700;background:var(--vio-soft);color:#6d28d9;border-radius:999px;padding:2px 9px}
+.iv-q{background:#fafbfd;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px}
+.iv-q .qq{font-weight:700;color:var(--ink)}
+.iv-q .qa{color:var(--sub);margin-top:3px}
+.iv-q .qb{color:#92400e;margin-top:3px;font-style:italic}
+.iv-take{margin-top:8px;font-size:12.5px;color:#065f46;background:var(--ok-soft);border-radius:8px;padding:6px 10px;white-space:pre-wrap}
+.stars{color:#f59e0b;letter-spacing:1px;font-size:13px}
+.qrow{border:1px dashed var(--line);border-radius:8px;padding:8px;margin-bottom:8px}
+.qrow .qlbl{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:2px}
+.rs-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin-bottom:10px;box-shadow:var(--shadow)}
+.rs-co{font-size:15px;font-weight:800}
+.rs-row{font-size:13px;margin-top:6px}
+.rs-row b{color:var(--sub);font-weight:600;display:inline-block;min-width:74px}
+.rs-want{margin-top:6px;padding:6px 10px;background:var(--ok-soft);border-radius:8px;font-size:12.5px;color:#065f46;white-space:pre-wrap}
+.rs-flag{margin-top:4px;padding:6px 10px;background:var(--bad-soft);border-radius:8px;font-size:12.5px;color:#991b1b;white-space:pre-wrap}
+.rv-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin-bottom:10px;box-shadow:var(--shadow)}
+.rv-ver{font-size:15px;font-weight:800}
+.rv-rate{display:inline-flex;align-items:center;gap:4px;font-size:12px;background:var(--pri-soft);color:#1e40af;border-radius:8px;padding:2px 8px;font-weight:700}
+.rv-changes{margin-top:6px;font-size:12.5px;color:var(--sub);background:#fafbfd;border-radius:8px;padding:6px 10px;white-space:pre-wrap}
+.rv-co{font-size:12px;color:var(--sub);margin-top:6px}
+.tl-add{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.tl-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fafbfd;margin-bottom:6px;font-size:13px}
+.tl-row .ttype{font-weight:700;color:var(--pri)}
+.tl-row .tmins{font-weight:800;color:var(--acc)}
+.tl-row .tnote{color:var(--sub);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-row .tdel{color:#cbd5e1;cursor:pointer;border:none;background:none;font-size:14px}
+.tl-row .tdel:hover{color:var(--bad)}
+.tl-sum{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.tl-bar{display:flex;align-items:center;gap:8px;font-size:12px}
+.tl-bar .lbl{width:84px;flex-shrink:0;color:var(--sub)}
+.tl-bar .track{flex:1;height:14px;background:#eef2f7;border-radius:99px;overflow:hidden}
+.tl-bar .fill{height:100%;border-radius:99px}
+.tl-bar .val{width:74px;text-align:right;font-weight:700;flex-shrink:0}
+.rev-tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+.rev-hint{font-size:12px;color:var(--sub);background:var(--vio-soft);border:1px dashed #c4b5fd;border-radius:8px;padding:7px 12px;margin-bottom:12px}
+.rev-tab{padding:7px 12px;font-size:13px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-weight:600;font-family:inherit;color:var(--sub)}
+.rev-tab:hover{color:var(--pri)}
+.rev-tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.rev-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin-bottom:10px;box-shadow:var(--shadow)}
+.rev-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rt-badge{font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.rt-daily{background:var(--pri-soft);color:#1e40af}
+.rt-interview{background:var(--vio-soft);color:#6d28d9}
+.rt-project{background:var(--acc-soft);color:#9a3412}
+.rt-weekly{background:var(--ok-soft);color:#047857}
+.rev-link{font-size:12px;color:var(--sub)}
+.rev-content{font-size:13px;margin-top:6px;white-space:pre-wrap;line-height:1.7}
+.rev-date{font-size:12px;color:var(--sub)}
+.boss-note{font-size:12px;color:#92400e;margin-bottom:10px;padding:8px 10px;background:var(--warn-soft);border-radius:8px;border:1px dashed #fcd34d}
+footer{padding:26px 0;text-align:center;color:var(--sub);font-size:12px}
+footer .ops{display:flex;gap:10px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.empty{padding:26px;text-align:center;color:#b0b7c3;font-size:13px}
+.modal-mask{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal-mask.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:22px;box-shadow:0 20px 60px rgba(15,23,42,.25)}
+.modal h3{font-size:16px;margin-bottom:14px}
+.modal .mrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.modal .mfoot{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+/* ===== 触控体验基础优化 ===== */
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+a,button,input,select,textarea,.qn-card,.rev-tab,.sts{touch-action:manipulation}
+.modal{position:relative;-webkit-overflow-scrolling:touch}
+body.no-scroll{position:fixed;left:0;right:0;width:100%}
+.mclose{position:absolute;top:12px;right:12px;width:38px;height:38px;border:none;border-radius:50%;background:#f1f5f9;color:#64748b;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;z-index:2}
+.mclose:active{background:#e2e8f0}
+.modal h3{padding-right:44px}
+
+/* ===== 深色模式（跟随系统） ===== */
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b1220;--card:#151e31;--ink:#e5eaf3;--sub:#8b98ad;--line:#2a3650;
+    --pri-soft:rgba(37,99,235,.18);--acc-soft:rgba(249,115,22,.16);--ok-soft:rgba(16,185,129,.15);
+    --warn-soft:rgba(245,158,11,.15);--bad-soft:rgba(239,68,68,.15);--vio-soft:rgba(124,58,237,.18);
+    --shadow:0 1px 3px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);
+  }
+  body{background:var(--bg);color:var(--ink)}
+  nav{background:rgba(17,25,42,.92)}
+  input[type=text],input[type=date],input[type=number],select,textarea{background:#101a2e;color:var(--ink)}
+  .btn-ghost{background:var(--card);color:var(--sub);border-color:var(--line)}
+  .habit,.subtask,.mini-act,.iv-q,.tl-row,.rv-changes,.quoteline{background:#131c30;border-color:var(--line)}
+  .stat-mini,.app-item,.iv-item,.rs-item,.rv-item,.rev-card,.crit{background:var(--card);border-color:var(--line)}
+  .rev-tab{background:var(--card);color:var(--sub)}
+  .modal{background:var(--card)}
+  .mclose{background:#26334e;color:#cbd5e1}
+  .prog-bar,.weekbar,.tl-bar .track,.ring circle:first-child{stroke:#26334e}
+  .prog-bar,.weekbar,.tl-bar .track{background:#26334e}
+  .t-high,.pst-behind,.pst-overdue,.st-reject,.t-behind,.pexp,.rs-flag{color:#fca5a5}
+  .t-mid,.st-interview,.app-next,.boss-note{color:#fcd34d}
+  .t-low,.pst-done,.st-offer,.iv-take,.rs-want,.offer-eval{color:#6ee7b7}
+  .t-type,.st-test,.iv-round,.rt-interview{color:#c4b5fd}
+  .pst-normal,.st-sent,.rt-daily,.resume-val{color:#93c5fd}
+  .quoteline{border-color:#b45309;color:#fdba74}
+  .resume-val{border-left-color:var(--pri)}
+  .habit.done{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4)}
+  .habit.done .hname{color:#6ee7b7}
+  .habit .del,.tl-row .tdel{color:#475569}
+  .sts-not_started{background:#1e293b;color:#94a3b8;border-color:#334155}
+  .fit.no{background:#1e293b;color:#64748b}
+  .st-wait,.pst-pending,.pst-noschedule{background:#1e293b;color:#94a3b8}
+  .empty{color:#4b5b74}
+}
+
+/* ===== iPhone 移动端适配 ===== */
+@media (max-width:760px){
+  /* 底部标签栏导航 */
+  nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin-top:0;border-radius:16px 16px 0 0;border-top:1px solid var(--line);border-bottom:none;box-shadow:0 -4px 20px rgba(16,24,40,.12)}
+  nav .wrap{display:grid;grid-template-columns:repeat(8,1fr);overflow:visible;padding:5px 4px calc(6px + env(safe-area-inset-bottom))}
+  nav a{flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;padding:5px 1px;border-bottom:none;min-height:48px}
+  nav a i{font-style:normal;font-size:19px;line-height:1}
+  nav a.on{color:var(--pri)}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  /* 顶部统计卡变网格 */
+  .head-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+  .hstat{min-width:0;padding:8px 2px;border-radius:10px}
+  .hstat b{font-size:17px}
+  .hstat span{font-size:10px}
+  header{padding-bottom:48px}
+  /* 触控目标放大（≥44pt） */
+  .btn{min-height:46px;padding:11px 18px}
+  .btn-sm{min-height:44px;padding:10px 14px;font-size:14px}
+  .btn-xs{min-height:38px;padding:8px 12px;font-size:12px}
+  .habit{padding:12px 14px}
+  .habit input[type=checkbox]{width:24px;height:24px}
+  .habit .del,.tl-row .tdel{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;margin:-10px -10px;font-size:17px}
+  .crit input{width:22px;height:22px}
+  .sts{padding:8px 13px;font-size:12.5px;min-height:38px}
+  .app-ops select{font-size:16px;padding:9px 12px}
+  .rev-tab{padding:10px 14px;min-height:42px}
+  /* 弹窗改为底部抽屉 */
+  .modal-mask{align-items:flex-end;padding:0}
+  .modal{border-radius:18px 18px 0 0;max-height:90vh;padding:18px 18px calc(20px + env(safe-area-inset-bottom))}
+  .mclose{width:42px;height:42px;top:10px;right:10px}
+  .modal .mfoot{padding-bottom:env(safe-area-inset-bottom)}
+  /* 首页环形图与快捷入口 */
+  .quick-nav{grid-template-columns:repeat(3,1fr);gap:8px}
+  .qn-card{padding:13px 6px}
+}
+@media(max-width:520px){.pname{margin-right:8px}.today-hero .ring{margin:0 auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <h1>🎯 求职作战台</h1>
+        <div class="motto">不做大头兵 · 每天推进一点，简历越来越强 · 找到能升值的好工作</div>
+      </div>
+      <div class="head-stats">
+        <div class="hstat"><b id="hStreak">0</b><span>连续打卡(天)</span></div>
+        <div class="hstat"><b id="hTotalProj">0</b><span>进行中项目</span></div>
+        <div class="hstat"><b id="hTotalApp">0</b><span>累计投递</span></div>
+        <div class="hstat"><b id="hInterview">0</b><span>面试机会</span></div>
+        <div class="hstat"><b id="hOffer">0</b><span>Offer</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a data-page="today" class="on" onclick="switchPage('today')"><i>☀️</i><span>首页</span></a>
+    <a data-page="advantage" onclick="switchPage('advantage')"><i>💪</i><span>项目</span></a>
+    <a data-page="apply" onclick="switchPage('apply')"><i>📮</i><span>投递</span></a>
+    <a data-page="review" onclick="switchPage('review')"><i>📝</i><span>复盘</span></a>
+    <a data-page="criteria" onclick="switchPage('criteria')"><i>🧭</i><span>标准</span></a>
+    <a data-page="research" onclick="switchPage('research')"><i>🔍</i><span>调研</span></a>
+    <a data-page="resume" onclick="switchPage('resume')"><i>📄</i><span>简历</span></a>
+    <a data-page="timelog" onclick="switchPage('timelog')"><i>⏱️</i><span>时间</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 今日作战 ============ -->
+<section id="today" class="page-active">
+  <div class="sec-head">
+    <h2>☀️ 今日作战计划</h2>
+    <span class="tip" id="todayDate"></span>
+    <span class="spacer"></span>
+    <span class="countdown">距目标入职日 <b id="cdDays">--</b> 天（<span id="cdTarget"></span>）</span>
+    <button class="btn btn-xs btn-ghost" onclick="editGoalDate()">修改目标</button>
+  </div>
+  <div class="card">
+    <div class="today-hero">
+      <div class="ring-box">
+        <div class="ring">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="60" fill="none" stroke="#eef2f7" stroke-width="12"/>
+            <circle id="ringArc" cx="70" cy="70" r="60" fill="none" stroke="#10b981" stroke-width="12" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377"/>
+          </svg>
+          <div class="num"><b id="ringPct">0%</b><span>今日完成度</span></div>
+        </div>
+        <button class="btn btn-sm btn-acc" id="btnCheckin" onclick="toggleCheckin()">🏁 今日打卡</button>
+      </div>
+      <div>
+        <div class="habits" id="habitList"></div>
+        <div class="add-habit">
+          <input type="text" id="newHabit" placeholder="添加每日固定动作，如：刷算法题 5 道">
+          <button class="btn btn-sm btn-pri" onclick="addHabit()">添加</button>
+        </div>
+        <div class="quoteline" id="focusLine"></div>
+      </div>
+    </div>
+  </div>
+  <div class="quick-nav" id="quickNav"></div>
+</section>
+
+<!-- ============ 优势建设 ============ -->
+<section id="advantage">
+  <div class="sec-head">
+    <h2>💪 优势建设项目</h2>
+    <span class="tip">能写进简历的才算数 · 按子任务自动算进度</span>
+    <span class="spacer"></span>
+    <button class="btn btn-sm btn-pri" onclick="openProjModal()">＋ 新建项目</button>
+  </div>
+  <div class="grid g2" id="projGrid"></div>
+</section>
+
+<!-- ============ 投递追踪 ============ -->
+<section id="apply">
+  <div class="sec-head">
+    <h2>📮 投递与面试追踪</h2>
+    <span class="spacer"></span>
+    <button class="btn btn-sm btn-pri" onclick="openAppModal()">＋ 新增投递</button>
+  </div>
+  <div class="boss-note">💡 BOSS直聘等招聘 App 暂不支持自动读取（无开放 API，网页版也无法跨域抓取）。建议<b>投完即录</b>，这里 5 秒搞定一条。投递后也可以在「公司调研」和「复盘中心」里继续跟踪。</div>
+  <div class="stats-row">
+    <div class="stat-mini"><b id="sWait">0</b><span>待投递</span></div>
+    <div class="stat-mini"><b id="sSent">0</b><span>已投递</span></div>
+    <div class="stat-mini"><b id="sIntv">0</b><span>面试中</span></div>
+    <div class="stat-mini"><b id="sOffer">0</b><span>Offer</span></div>
+    <div class="stat-mini"><b id="sReject">0</b><span>未通过</span></div>
+    <div class="stat-mini"><b id="sRate">--%</b><span>约面率</span></div>
+  </div>
+  <div id="appList"></div>
+</section>
+
+<!-- ============ 复盘中心 ============ -->
+<section id="review">
+  <div class="sec-head">
+    <h2>📝 复盘中心</h2>
+    <span class="tip">每日复盘 · 面试复盘 · 项目复盘 → 每周AI总结</span>
+    <span class="spacer"></span>
+    <button class="btn btn-sm btn-acc" onclick="generateWeeklySummary()">🤖 生成本周AI总结</button>
+    <button class="btn btn-sm btn-pri" onclick="openRevModal('daily')">＋ 每日复盘</button>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="form-row" style="margin-bottom:12px">
+      <label>周目标：投递</label>
+      <input type="number" id="wkGoalApp" min="0" style="width:70px" onchange="setWeeklyGoal()">
+      <label>份 · 项目推进</label>
+      <input type="number" id="wkGoalProj" min="0" style="width:70px" onchange="setWeeklyGoal()">
+      <label>天</label>
+      <span class="spacer"></span>
+      <span class="tip" id="weekLabel"></span>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span>📮 本周投递</span><span id="wkAppTxt">0 / 0</span></div>
+      <div class="weekbar"><div id="wkAppBar" style="background:var(--pri);width:0%"></div></div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span>💪 本周项目推进</span><span id="wkProjTxt">0 / 0</span></div>
+      <div class="weekbar"><div id="wkProjBar" style="background:var(--acc);width:0%"></div></div>
+    </div>
+  </div>
+  <div class="rev-tabs" id="revTabs">
+    <button class="rev-tab on" data-type="all" onclick="setRevTab('all')">全部</button>
+    <button class="rev-tab" data-type="daily" onclick="setRevTab('daily')">每日复盘</button>
+    <button class="rev-tab" data-type="interview" onclick="setRevTab('interview')">面试复盘</button>
+    <button class="rev-tab" data-type="project" onclick="setRevTab('project')">项目复盘</button>
+    <button class="rev-tab" data-type="weekly" onclick="setRevTab('weekly')">周总结</button>
+  </div>
+  <div id="revList"></div>
+</section>
+
+<!-- ============ 求职标准 ============ -->
+<section id="criteria">
+  <div class="sec-head">
+    <h2>🧭 求职标准清单</h2>
+    <span class="tip">拿到 Offer 时逐条对照，别被「大厂光环」带偏</span>
+    <span class="spacer"></span>
+    <button class="btn btn-sm btn-pri" onclick="openCritModal()">＋ 添加标准</button>
+  </div>
+  <div class="card" id="critList"></div>
+</section>
+
+<!-- ============ 公司调研卡 ============ -->
+<section id="research">
+  <div class="sec-head">
+    <h2>🔍 公司调研卡</h2>
+    <span class="tip">面试前做功课，也帮你判断是否符合标准</span>
+    <span class="spacer"></span>
+    <button class="btn btn-sm btn-pri" onclick="openRsModal()">＋ 新建调研</button>
+  </div>
+  <div id="rsList"></div>
+</section>
+
+<!-- ============ 简历版本管理 ============ -->
+<section id="resume">
+  <div class="sec-head">
+    <h2>📄 简历版本管理</h2>
+    <span class="tip">不同岗位用不同版本，看哪版约面率最高</span>
+    <span class="spacer"></span>
+    <button class="btn btn-sm btn-pri" onclick="openRvModal()">＋ 新建版本</button>
+  </div>
+  <div id="rvList"></div>
+</section>
+
+<!-- ============ 每日时间记录 ============ -->
+<section id="timelog">
+  <div class="sec-head">
+    <h2>⏱️ 每日时间记录</h2>
+    <span class="tip" id="tlDate"></span>
+    <span class="spacer"></span>
+    <span style="font-size:13px;color:var(--sub)">今日合计 <b id="tlTodayTotal" style="color:var(--acc);font-size:16px">0</b> 分钟</span>
+  </div>
+  <div class="card">
+    <div class="tl-add">
+      <div class="field" style="max-width:120px"><label>类型</label><select id="tlType"></select></div>
+      <div class="field" style="max-width:90px"><label>分钟</label><input type="number" id="tlMins" min="1" value="30"></div>
+      <div class="field" style="flex:1;min-width:140px"><label>做了什么（可选）</label><input type="text" id="tlNote" placeholder="如：投了 5 家、推进作品集登录页"></div>
+      <button class="btn btn-sm btn-pri" onclick="addTL()">＋ 记一笔</button>
+    </div>
+    <div id="tlToday"></div>
+    <div style="font-size:13px;font-weight:700;margin-top:16px">📊 本周时间分布</div>
+    <div class="tl-sum" id="tlWeek"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="ops">
+    <button class="btn btn-sm btn-ghost" onclick="exportData()">⬇️ 导出数据</button>
+    <button class="btn btn-sm btn-ghost" onclick="document.getElementById('importFile').click()">⬆️ 导入数据</button>
+    <button class="btn btn-sm btn-ghost" onclick="resetAll()">🗑️ 清空重置</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+  </div>
+  数据保存在当前浏览器中，换设备前记得导出 JSON。祝你早日上岸，去能升值的地方。💪
+</footer>
+
+<!-- 项目弹窗 -->
+<div class="modal-mask" id="projModal">
+  <div class="modal">
+    <h3>💪 新建优势建设项目</h3><button class="mclose" onclick="closeModal('projModal')">✕</button>
+    <div class="mrow">
+      <div class="field" style="flex:2"><label>项目名称 *</label><input type="text" id="pmName" placeholder="如：做一个 AI 客服 Agents 项目"></div>
+      <div class="field"><label>类型</label>
+        <select id="pmType"><option>实战项目</option><option>技能学习</option><option>证书</option><option>作品集</option><option>开源贡献</option></select>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="field"><label>优先级</label>
+        <select id="pmPrio"><option value="high">高（每天都推）</option><option value="mid" selected>中</option><option value="low">低</option></select>
+      </div>
+      <div class="field"><label>开始日期</label><input type="date" id="pmStart"></div>
+      <div class="field"><label>目标完成日期</label><input type="date" id="pmEnd"></div>
+    </div>
+    <div class="mrow"><div class="field" style="flex:1"><label>简历价值：完成后简历上怎么写 *</label><input type="text" id="pmResume" placeholder="如：独立设计并上线 XX 系统，支撑日均 10w 请求，性能提升 40%"></div></div>
+    <div class="mrow"><div class="field" style="flex:1"><label>每日最小行动（小到不可能失败）</label><input type="text" id="pmMini" placeholder="如：写 20 分钟代码 / 看一节课"></div></div>
+    <div style="font-size:12px;color:var(--sub);margin-top:4px">保存后可在项目卡片里添加子任务，进度按子任务完成情况自动计算</div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('projModal')">取消</button>
+      <button class="btn btn-pri" onclick="saveProj()">保存项目</button>
+    </div>
+  </div>
+</div>
+
+<!-- 子任务弹窗 -->
+<div class="modal-mask" id="taskModal">
+  <div class="modal">
+    <h3 id="tmTitle">📋 子任务</h3><button class="mclose" onclick="closeModal('taskModal')">✕</button>
+    <div class="mrow"><div class="field" style="flex:1"><label>任务名称 *</label><input type="text" id="tmName" placeholder="如：设计API接口"></div></div>
+    <div class="mrow">
+      <div class="field"><label>开始日期</label><input type="date" id="tmStart"></div>
+      <div class="field"><label>结束日期</label><input type="date" id="tmEnd"></div>
+    </div>
+    <div class="mrow">
+      <div class="field"><label>状态</label><select id="tmStatus">
+        <option value="not_started">未开始</option>
+        <option value="in_progress">进行中</option>
+        <option value="completed">已完成</option>
+        <option value="blocked">阻塞</option>
+      </select></div>
+    </div>
+    <div style="font-size:12px;color:var(--sub);margin-top:2px">💡 「落后」无需手动选：结束日期过了还没完成，系统会自动标红</div>
+    <div class="mrow"><div class="field" style="flex:1"><label>备注</label><input type="text" id="tmNote" placeholder="补充说明"></div></div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('taskModal')">取消</button>
+      <button class="btn btn-pri" onclick="saveTask()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 投递弹窗 -->
+<div class="modal-mask" id="appModal">
+  <div class="modal">
+    <h3>📮 新增投递记录</h3><button class="mclose" onclick="closeModal('appModal')">✕</button>
+    <div class="mrow">
+      <div class="field"><label>公司 *</label><input type="text" id="amCo" placeholder="公司名"></div>
+      <div class="field"><label>职位 *</label><input type="text" id="amPos" placeholder="如：后端工程师"></div>
+    </div>
+    <div class="mrow">
+      <div class="field"><label>薪资范围</label><input type="text" id="amSalary" placeholder="如：25-35k×14"></div>
+      <div class="field"><label>渠道</label><input type="text" id="amChannel" placeholder="BOSS / 猎头 / 内推"></div>
+      <div class="field"><label>投递日期</label><input type="date" id="amDate"></div>
+    </div>
+    <div class="mrow">
+      <div class="field"><label>状态</label>
+        <select id="amStatus">
+          <option value="wait">待投递</option><option value="sent">已投递</option><option value="test">笔试</option>
+          <option value="interview">面试中</option><option value="offer">Offer</option><option value="reject">未通过</option>
+        </select>
+      </div>
+      <div class="field"><label>下一步行动</label><input type="text" id="amNext" placeholder="如：周四前跟进 HR"></div>
+      <div class="field"><label>跟进日期</label><input type="date" id="amNextDate"></div>
+    </div>
+    <div class="mrow">
+      <div class="field"><label>用的简历版本</label><select id="amResume"></select></div>
+    </div>
+    <div class="mrow">
+      <label style="font-size:12px;color:var(--sub);font-weight:600;flex:100%">符合我的标准：</label>
+      <label style="font-size:13px"><input type="checkbox" id="amFit1" checked> 氛围好</label>
+      <label style="font-size:13px"><input type="checkbox" id="amFit2" checked> 做的事有价值</label>
+      <label style="font-size:13px"><input type="checkbox" id="amFit3" checked> 有成长/升值空间</label>
+    </div>
+    <div class="mrow"><div class="field" style="flex:1"><label>备注（面试问题 / 业务方向 / 我的判断）</label><textarea id="amNote" rows="2"></textarea></div></div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('appModal')">取消</button>
+      <button class="btn btn-pri" onclick="saveApp()">保存记录</button>
+    </div>
+  </div>
+</div>
+
+<!-- 标准弹窗 -->
+<div class="modal-mask" id="critModal">
+  <div class="modal">
+    <h3>🧭 添加求职标准</h3><button class="mclose" onclick="closeModal('critModal')">✕</button>
+    <div class="mrow"><div class="field" style="flex:1"><label>标准 *</label><input type="text" id="cmName" placeholder="如：薪资涨幅 ≥ 30%"></div></div>
+    <div class="mrow"><div class="field" style="flex:1"><label>说明（为什么这条对你重要）</label><input type="text" id="cmDesc" placeholder="如：跳槽的意义在于升值，不增值不如不走"></div></div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('critModal')">取消</button>
+      <button class="btn btn-pri" onclick="saveCrit()">保存标准</button>
+    </div>
+  </div>
+</div>
+
+<!-- 复盘弹窗 -->
+<div class="modal-mask" id="revModal">
+  <div class="modal">
+    <h3 id="rmTitle">📝 新建复盘</h3><button class="mclose" onclick="closeModal('revModal')">✕</button>
+    <div class="mrow">
+      <div class="field"><label>类型</label>
+        <select id="rmType" onchange="toggleRevFields()">
+          <option value="daily">每日复盘</option>
+          <option value="interview">面试复盘</option>
+          <option value="project">项目复盘</option>
+        </select>
+      </div>
+      <div class="field"><label>日期</label><input type="date" id="rmDate"></div>
+    </div>
+    <div class="mrow" id="revLinkRow">
+      <div class="field" style="flex:1"><label id="rmProjLabel">关联项目（可选）</label>
+        <select id="rmProj" onchange="fillRevTaskSel()"><option value="">无</option></select>
+      </div>
+      <div class="field" style="flex:1"><label>关联任务（可选）</label>
+        <select id="rmTask"><option value="">无</option></select>
+      </div>
+    </div>
+    <div class="mrow" id="revContentRow"><div class="field" style="flex:1">
+      <label id="rmContentLabel">复盘内容</label>
+      <textarea id="rmContent" rows="4" placeholder="今天做了什么、学到什么、哪里做得好/不好"></textarea>
+    </div></div>
+    <div id="revInterviewFields" style="display:none">
+      <div class="mrow">
+        <div class="field"><label>公司 *</label><input type="text" id="rmCo" list="appCompanies" placeholder="公司名"></div>
+        <div class="field"><label>职位</label><input type="text" id="rmPos" placeholder="如：后端工程师"></div>
+      </div>
+      <div class="mrow">
+        <div class="field"><label>轮次</label><select id="rmRound"></select></div>
+        <div class="field"><label>自评</label><select id="rmRate"><option value="5">⭐⭐⭐⭐⭐ 很好</option><option value="4">⭐⭐⭐⭐ 不错</option><option value="3" selected>⭐⭐⭐ 一般</option><option value="2">⭐⭐ 偏弱</option><option value="1">⭐ 拉胯</option></select></div>
+      </div>
+      <div class="mrow"><div class="field" style="flex:1"><label>整体收获 / 感受</label><textarea id="rmTake" rows="2" placeholder="表现如何、卡在哪、下次怎么改"></textarea></div></div>
+      <div style="font-size:13px;font-weight:700;margin:8px 0 4px">问答记录（问题 → 我的回答 → 更好的回答）</div>
+      <div id="rmQBox"></div>
+      <button class="btn btn-xs btn-ghost" onclick="addRevQ()">＋ 加一道题</button>
+    </div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('revModal')">取消</button>
+      <button class="btn btn-pri" onclick="saveRev()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 公司调研弹窗 -->
+<div class="modal-mask" id="rsModal">
+  <div class="modal">
+    <h3>🔍 公司调研卡</h3><button class="mclose" onclick="closeModal('rsModal')">✕</button>
+    <div class="mrow">
+      <div class="field"><label>公司 *</label><input type="text" id="rsCo" list="appCompanies" placeholder="公司名"></div>
+      <div class="field"><label>调研日期</label><input type="date" id="rsDate"></div>
+    </div>
+    <div class="mrow">
+      <div class="field" style="flex:1"><label>业务方向 / 产品</label><input type="text" id="rsBiz" placeholder="如：金融 SaaS / AI 客服"></div>
+      <div class="field" style="flex:1"><label>技术栈</label><input type="text" id="rsTech" placeholder="如：Go+K8s+ClickHouse"></div>
+    </div>
+    <div class="mrow">
+      <div class="field" style="flex:1"><label>团队规模 / 口碑</label><input type="text" id="rsScale" placeholder="如：50 人，老板大厂出身"></div>
+      <div class="field" style="flex:1"><label>工作氛围（脉脉/朋友）</label><input type="text" id="rsCulture" placeholder="如：不卷、双休"></div>
+    </div>
+    <div class="mrow"><div class="field" style="flex:1"><label>为什么想去（价值点）</label><textarea id="rsWant" rows="2" placeholder="能学到什么、和你的目标怎么匹配"></textarea></div></div>
+    <div class="mrow"><div class="field" style="flex:1"><label>警示点 / 风险</label><textarea id="rsFlag" rows="2" placeholder="如：业务不明朗 / 频繁裁员"></textarea></div></div>
+    <div class="mrow"><div class="field" style="flex:1"><label>信息来源</label><input type="text" id="rsSrc" placeholder="官网/脉脉/朋友/招聘 JD"></div></div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('rsModal')">取消</button>
+      <button class="btn btn-pri" onclick="saveRs()">保存调研</button>
+    </div>
+  </div>
+</div>
+
+<!-- 简历版本弹窗 -->
+<div class="modal-mask" id="rvModal">
+  <div class="modal">
+    <h3>📄 简历版本</h3><button class="mclose" onclick="closeModal('rvModal')">✕</button>
+    <div class="mrow">
+      <div class="field"><label>版本名 *</label><input type="text" id="rvVer" placeholder="如：v2-偏AI产品"></div>
+      <div class="field"><label>目标岗位</label><input type="text" id="rvRole" placeholder="如：AI 产品经理"></div>
+      <div class="field"><label>日期</label><input type="date" id="rvDate"></div>
+    </div>
+    <div class="mrow"><div class="field" style="flex:1"><label>这版改了什么（亮点 / 调整）</label><textarea id="rvChanges" rows="3" placeholder="如：把测试经验提炼成「质量工程」叙事、新增 AI PM 项目经历、调整技能顺序"></textarea></div></div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('rvModal')">取消</button>
+      <button class="btn btn-pri" onclick="saveRv()">保存版本</button>
+    </div>
+  </div>
+</div>
+
+<datalist id="appCompanies"></datalist>
+
+<script>
+"use strict";
+/* ================= 常量 ================= */
+const KEY='job_hunt_workbench_v1';
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const PRIO={high:{t:'高优先级',c:'t-high',dot:'#ef4444'},mid:{t:'中优先级',c:'t-mid',dot:'#f59e0b'},low:{t:'低优先级',c:'t-low',dot:'#10b981'}};
+const STMAP={wait:['待投递','st-wait'],sent:['已投递','st-sent'],test:['笔试','st-test'],interview:['面试中','st-interview'],offer:['Offer','st-offer'],reject:['未通过','st-reject']};
+const ROUND=['一面','二面','三面','HR面','终面','其他'];
+const TIMETYPES=['投递','优势项目','学习/刷题','面试','复盘','其他'];
+const TIMECOLOR={投递:'#2563eb',优势项目:'#f97316','学习/刷题':'#7c3aed',面试:'#f59e0b',复盘:'#10b981',其他:'#9ca3af'};
+const FOCUS=["简历上多一行硬货，谈判桌上就多一分底气。","不是投得多就赢得快，是变强快才赢得稳。","今天推进的 1%，就是下周面试时甩开别人的差距。","别做大头兵：做能沉淀、能讲出来、能升值的事。","公司在挑你，你也在挑公司——标准别丢。","每天最小行动 > 周末突击 8 小时。"];
+const TASK_STATUS={not_started:['未开始','sts-not_started'],in_progress:['进行中','sts-in_progress'],completed:['已完成','sts-completed'],blocked:['阻塞','sts-blocked']};
+/* 子任务有效状态：落后由日期自动判定，不可手动选择 */
+function taskEffStatus(t){
+  if(t.status==='completed')return'completed';
+  if(t.status==='blocked')return'blocked';
+  if(t.endDate&&daysBetween(t.endDate,todayStr())>0)return'behind';
+  return t.status||'not_started';
+}
+/* 项目自动状态：只按「时间预期%」vs「实际完成%」判定，阻塞属于子任务层面，不影响项目状态 */
+function calcProjStatus(p){
+  const tasks=p.tasks||[];
+  const prog=calcProjProg(p);
+  if(tasks.length&&prog>=100)return{key:'done',label:'已完成',color:'var(--ok)',bar:'linear-gradient(90deg,#10b981,#34d399)'};
+  const start=p.startDate,end=p.endDate||p.date;
+  if(start&&end){
+    if(daysBetween(todayStr(),start)>0)return{key:'pending',label:'未开始',color:'var(--sub)',bar:'linear-gradient(90deg,#9ca3af,#d1d5db)'};
+    const total=Math.max(1,daysBetween(start,end)+1);
+    if(daysBetween(end,todayStr())>0)return{key:'overdue',label:'已逾期',color:'var(--bad)',bar:'linear-gradient(90deg,#ef4444,#f87171)'};
+    const elapsed=Math.max(0,Math.min(total,daysBetween(start,todayStr())+1));
+    const expected=Math.round(elapsed/total*100);
+    const actual=tasks.length?prog:(p.prog||0);
+    if(actual<expected-10)return{key:'behind',label:'进度落后',color:'var(--bad)',bar:'linear-gradient(90deg,#ef4444,#f87171)',expected};
+    return{key:'normal',label:'正常推进',color:'var(--pri)',bar:'linear-gradient(90deg,#2563eb,#60a5fa)',expected};
+  }
+  if(tasks.length&&prog>=100)return{key:'done',label:'已完成',color:'var(--ok)',bar:'linear-gradient(90deg,#10b981,#34d399)'};
+  return{key:'noschedule',label:'未排期',color:'var(--sub)',bar:'linear-gradient(90deg,#2563eb,#60a5fa)'};
+}
+const REV_TYPE={daily:['每日','rt-daily'],interview:['面试','rt-interview'],project:['项目','rt-project'],weekly:['周总结','rt-weekly']};
+
+let S=null;
+let _revTab='all';
+let _revQs=[{q:'',a:'',better:''}];
+let _taskEdit={projId:null,taskId:null};
+
+/* ================= 数据 ================= */
+function defaults(){
+  const t=new Date(); t.setDate(t.getDate()+75);
+  const gs=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  const ts=new Date(); ts.setDate(ts.getDate()+30);
+  return {
+    goalDate:gs,
+    habits:[
+      {id:uid(),name:'优势项目推进 ≥ 30 分钟'},
+      {id:uid(),name:'投递/跟进 ≥ 5 个岗位'},
+      {id:uid(),name:'学习或刷题 30 分钟'},
+      {id:uid(),name:'把今天的进展写成简历里的一句话'},
+      {id:uid(),name:'复盘 5 分钟，记录到复盘中心'}
+    ],
+    habitDone:{},checkins:{},
+    projects:[
+      {id:uid(),name:'示例：搭建个人作品集网站',type:'作品集',prio:'mid',startDate:todayStr(),endDate:gs,resume:'上线个人作品集站点，展示 3 个完整项目，附架构图与量化结果',mini:'每天写 20 分钟代码或文案',prog:0,tasks:[
+        {id:uid(),name:'设计页面结构和导航',startDate:'',endDate:'',status:'completed',note:''},
+        {id:uid(),name:'开发首页和项目展示页',startDate:'',endDate:'',status:'in_progress',note:''},
+        {id:uid(),name:'部署上线',startDate:'',endDate:'',status:'not_started',note:''}
+      ]},
+      {id:uid(),name:'示例：考取云服务认证',type:'证书',prio:'low',startDate:'',endDate:'',resume:'取得 XX 云从业者认证，夯实云原生技术栈',mini:'每天刷 10 道题',prog:10,tasks:[]}
+    ],
+    applications:[],
+    weekly:{goalApp:25,goalProj:6},
+    criteria:[
+      {id:uid(),name:'方向有前景（行业/技术在上升期）',desc:'不在意公司大小，但要在意赛道：夕阳业务给再高职级也会贬值',on:true},
+      {id:uid(),name:'工作氛围好',desc:'团队互相尊重、能正常沟通，不内耗',on:true},
+      {id:uid(),name:'做的东西有价值',desc:'业务有价值、技术有沉淀，做出来能讲得出口',on:true},
+      {id:uid(),name:'个人能升值',desc:'能力、履历、薪资至少两项在涨，拒绝原地打转的大头兵岗位',on:true},
+      {id:uid(),name:'成长空间看得见',desc:'有 mentor / 有挑战性项目 / 有晋升案例',on:true},
+      {id:uid(),name:'薪资合理涨幅',desc:'跳槽的意义之一就是升值，涨幅要有底线',on:true}
+    ],
+    reviews:[],
+    research:[],
+    resumes:[],
+    timelogs:{},
+    seeded:true
+  };
+}
+function ensureSchema(){
+  if(!Array.isArray(S.habits))S.habits=[];if(!S.habitDone)S.habitDone={};if(!S.checkins)S.checkins={};
+  if(!Array.isArray(S.projects))S.projects=[];if(!Array.isArray(S.applications))S.applications=[];
+  if(!S.weekly)S.weekly={goalApp:25,goalProj:6};
+  if(!Array.isArray(S.criteria))S.criteria=[];
+  if(!Array.isArray(S.research))S.research=[];
+  if(!Array.isArray(S.resumes))S.resumes=[];
+  if(!S.timelogs||typeof S.timelogs!=='object')S.timelogs={};
+  /* 项目迁移：加 tasks、startDate、endDate */
+  S.projects.forEach(p=>{
+    if(!Array.isArray(p.tasks))p.tasks=[];
+    if(!p.startDate)p.startDate='';
+    if(!p.endDate&&p.date)p.endDate=p.date;
+    if(p.tasks){p.tasks.forEach(t=>{if(!t.status)t.status='not_started';if(!t.id)t.id=uid();if(t.status==='behind')t.status='in_progress'})}
+  });
+  /* 复盘迁移：interviews → reviews */
+  if(!Array.isArray(S.reviews))S.reviews=[];
+  if(Array.isArray(S.interviews)&&S.interviews.length){
+    S.interviews.forEach(iv=>{
+      if(!S.reviews.find(r=>r.id===iv.id||r.type==='interview'&&r.company===iv.company&&r.date===iv.date)){
+        S.reviews.push({id:iv.id||uid(),type:'interview',date:iv.date||todayStr(),
+          company:iv.company,position:iv.position,round:iv.round,rating:iv.rating,
+          takeaway:iv.takeaway,questions:iv.questions||[],content:'',projectId:null,taskId:null});
+      }
+    });
+  }
+  S.interviews=[];
+  /* 每周复盘迁移：weekly.reviews → reviews */
+  if(S.weekly&&S.weekly.reviews){
+    Object.entries(S.weekly.reviews).forEach(([wk,text])=>{
+      if(!S.reviews.find(r=>r.type==='weekly'&&r.date===wk)){
+        S.reviews.push({id:uid(),type:'weekly',date:wk,content:text,projectId:null,taskId:null,aiGenerated:false});
+      }
+    });
+    delete S.weekly.reviews;
+  }
+}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S){S=defaults();save()}ensureSchema()}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ================= 日期工具 ================= */
+function weekKey(d=new Date()){const x=new Date(d);const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x.getFullYear()+'-W'+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')}
+function daysBetween(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000)}
+function dateShort(s){if(!s)return'';const p=s.split('-');return(+p[1])+'/'+(+p[2])}
+
+/* ================= 顶部统计 ================= */
+function renderHead(){
+  const dates=Object.keys(S.checkins).sort();
+  let streak=0,d=new Date();
+  while(true){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    if(S.checkins[k]){streak++;d.setDate(d.getDate()-1)}else{if(k===todayStr()&&streak===0){d.setDate(d.getDate()-1);continue}break}}
+  document.getElementById('hStreak').textContent=streak;
+  document.getElementById('hTotalProj').textContent=S.projects.filter(p=>calcProjProg(p)<100).length;
+  document.getElementById('hTotalApp').textContent=S.applications.filter(a=>a.status!=='wait').length;
+  document.getElementById('hInterview').textContent=S.applications.filter(a=>['test','interview'].includes(a.status)).length;
+  document.getElementById('hOffer').textContent=S.applications.filter(a=>a.status==='offer').length;
+}
+
+/* ================= 今日作战 ================= */
+function renderToday(){
+  const t=todayStr();
+  document.getElementById('todayDate').textContent='星期'+'日一二三四五六'[new Date().getDay()]+' · '+t;
+  const diff=daysBetween(t,S.goalDate);
+  document.getElementById('cdDays').textContent=diff>=0?diff:'已到';
+  document.getElementById('cdTarget').textContent=S.goalDate;
+  const done=S.habitDone[t]||[];
+  const list=document.getElementById('habitList');
+  list.innerHTML=S.habits.map(h=>{
+    const on=done.includes(h.id);
+    return `<div class="habit ${on?'done':''}">
+      <input type="checkbox" ${on?'checked':''} onchange="toggleHabit('${h.id}')">
+      <span class="hname">${esc(h.name)}</span>
+      <button class="del" title="删除" onclick="delHabit('${h.id}')">✕</button>
+    </div>`}).join('')||'<div class="empty">还没有每日动作，添加几个吧</div>';
+  const pct=S.habits.length?Math.round(done.length/S.habits.length*100):0;
+  document.getElementById('ringPct').textContent=pct+'%';
+  document.getElementById('ringArc').style.strokeDashoffset=377-377*pct/100;
+  document.getElementById('btnCheckin').textContent=S.checkins[t]?'✅ 已打卡':'🏁 今日打卡';
+  document.getElementById('btnCheckin').style.background=S.checkins[t]?'var(--ok)':'var(--acc)';
+  const topProj=[...S.projects].filter(p=>calcProjProg(p)<100).sort((a,b)=>({high:0,mid:1,low:2}[a.prio]-{high:0,mid:1,low:2}[b.prio]))[0];
+  document.getElementById('focusLine').innerHTML='💡 今日主打：<b>'+ (topProj?esc(topProj.name):'暂无进行中项目，去新建一个优势项目') +'</b>'+(topProj?(' · 最小行动：'+esc(topProj.mini||'推进一点是一点')):'')+'<br><span style="opacity:.75">'+FOCUS[new Date().getDate()%FOCUS.length]+'</span>';
+  renderHead();renderWeeklyGoals();renderQuickNav();
+}
+function toggleHabit(id){
+  const t=todayStr();S.habitDone[t]=S.habitDone[t]||[];
+  const i=S.habitDone[t].indexOf(id);
+  i>=0?S.habitDone[t].splice(i,1):S.habitDone[t].push(id);
+  save();renderToday();
+}
+function addHabit(){const v=document.getElementById('newHabit').value.trim();if(!v)return;S.habits.push({id:uid(),name:v});save();document.getElementById('newHabit').value='';renderToday()}
+function delHabit(id){S.habits=S.habits.filter(h=>h.id!==id);save();renderToday()}
+function toggleCheckin(){const t=todayStr();S.checkins[t]?delete S.checkins[t]:S.checkins[t]=true;save();renderToday()}
+function editGoalDate(){const v=prompt('期望入职/拿到 Offer 的目标日期（YYYY-MM-DD）：',S.goalDate);if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v)){S.goalDate=v;save();renderToday()}}
+
+/* ================= 优势建设 ================= */
+function calcProjProg(p){const tasks=p.tasks||[];if(!tasks.length)return p.prog||0;const c=tasks.filter(t=>t.status==='completed').length;return Math.round(c/tasks.length*100)}
+function renderProj(){
+  const order={high:0,mid:1,low:2};
+  const arr=[...S.projects].sort((a,b)=>order[a.prio]-order[b.prio]);
+  document.getElementById('projGrid').innerHTML=arr.map(p=>{
+    const pr=PRIO[p.prio]||PRIO.mid;
+    const tasks=p.tasks||[];const hasTasks=tasks.length>0;
+    const prog=calcProjProg(p);const st=calcProjStatus(p);
+    const statTag=`<span class="pstat pst-${st.key}">${st.label}</span>`;
+    const expectInfo=st.expected!==undefined&&st.key==='behind'?` <span class="pexp">(应达${st.expected}% · 实际${prog}%)</span>`:'';
+    const endDate=p.endDate||p.date||'';
+    let dl='';
+    if(endDate){const d=daysBetween(todayStr(),endDate);
+      dl=d<0?`<span class="deadline-tag dl-over">已逾期 ${-d} 天</span>`:d<=7?`<span class="deadline-tag dl-near">剩 ${d} 天</span>`:`<span class="deadline-tag dl-ok">剩 ${d} 天</span>`}
+    const dateRange=p.startDate&&endDate?`${dateShort(p.startDate)} → ${dateShort(endDate)}`:endDate?`截止 ${dateShort(endDate)}`:'未定期';
+    let taskHtml='';
+    if(hasTasks){
+      taskHtml='<div class="subtasks">'+tasks.map(t=>{
+        const[sn,sc]=TASK_STATUS[t.status]||TASK_STATUS.not_started;
+        const eff=taskEffStatus(t);
+        const tRange=t.startDate&&t.endDate?`${dateShort(t.startDate)} - ${dateShort(t.endDate)}`:t.endDate?`截止${dateShort(t.endDate)}`:'未定期';
+        const behindTag=eff==='behind'?`<span class="tag t-behind">⚠ 落后</span>`:'';
+        return `<div class="subtask${eff==='behind'?' st-behind':''}"><div class="subtask-row">
+          <select class="sts ${sc}" onchange="setTaskStatus('${p.id}','${t.id}',this.value)">
+            ${Object.entries(TASK_STATUS).map(([k,[n]])=>`<option value="${k}" ${t.status===k?'selected':''}>${n}</option>`).join('')}
+          </select>
+          <span class="stask-name">${esc(t.name)}</span>
+          <span class="stask-dates">${tRange}</span>
+          ${behindTag}
+          <button class="btn btn-xs btn-ghost" onclick="editTaskModal('${p.id}','${t.id}')">编辑</button>
+          <button class="btn btn-xs btn-ghost" style="color:var(--bad)" onclick="delTask('${p.id}','${t.id}')">✕</button>
+        </div>${t.note?`<div class="stask-note">${esc(t.note)}</div>`:''}</div>`;
+      }).join('')+'<button class="btn btn-xs btn-ghost" style="margin-top:6px" onclick="openTaskModal(\''+p.id+'\')">＋ 添加子任务</button></div>';
+    }
+    const progCtrl=hasTasks?'':`<div class="pctrl"><button class="btn btn-xs btn-ghost" onclick="bumpProj('${p.id}',-10)">−10%</button><button class="btn btn-xs btn-pri" onclick="bumpProj('${p.id}',10)">+10% 推进了</button></div>`;
+    return `<div class="card proj">
+      <span class="prio-dot" title="${pr.t}"><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="${pr.dot}"/></svg></span>
+      <div class="pname">${esc(p.name)}</div>
+      <span class="tag t-type">${esc(p.type)}</span> <span class="tag ${pr.c}">${pr.t}</span> ${dl}
+      <div class="resume-val"><b>📌 简历价值</b>${esc(p.resume||'（还没想好怎么写进简历——先想清楚再做）')}</div>
+      <div class="prog-wrap">
+        <div class="prog-bar"><div class="prog-in" style="width:${prog}%;background:${st.bar}"></div></div>
+        <div class="prog-meta"><span>📅 ${dateRange}</span><span>${statTag} ${prog}%${expectInfo}</span></div>
+      </div>
+      ${taskHtml}
+      ${progCtrl}
+      ${p.mini?`<div class="mini-act">🏃 每日最小行动：<b>${esc(p.mini)}</b></div>`:''}
+      <div class="pctrl">
+        <button class="btn btn-xs btn-ghost" onclick="editProj('${p.id}')">编辑项目</button>
+        ${S.reviews.filter(r=>r.projectId===p.id&&(r.type==='project'||r.type==='daily')).length?`<button class="btn btn-xs btn-ghost" onclick="viewProjRev()">📎 复盘 ${S.reviews.filter(r=>r.projectId===p.id&&(r.type==='project'||r.type==='daily')).length} 条</button>`:''}
+        ${!hasTasks?`<button class="btn btn-xs btn-ghost" onclick="openTaskModal('${p.id}')">＋ 添加子任务</button>`:''}
+        <button class="btn btn-xs btn-ghost" style="color:var(--bad)" onclick="delProj('${p.id}')">删除</button>
+      </div>
+    </div>`}).join('')||'<div class="card empty">还没有项目。点击右上角「新建项目」，把第一个优势搞起来 💪</div>';
+}
+function bumpProj(id,delta){const p=S.projects.find(x=>x.id===id);if(!p)return;if((p.tasks||[]).length>0)return alert('该项目有子任务，进度由子任务状态自动计算');p.prog=Math.max(0,Math.min(100,p.prog+delta));save();renderProj();if(p.prog===100)alert('🎉 项目完成！记得把成果写进简历，并在复盘里记一笔。')}
+function openProjModal(){
+  ['pmName','pmResume','pmMini'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('pmStart').value=todayStr();
+  document.getElementById('pmEnd').value=S.goalDate;
+  document.getElementById('projModal').classList.add('show');
+}
+function editProj(id){
+  const p=S.projects.find(x=>x.id===id);if(!p)return;openProjModal();
+  document.getElementById('pmName').value=p.name;
+  document.getElementById('pmType').value=p.type;
+  document.getElementById('pmPrio').value=p.prio;
+  document.getElementById('pmStart').value=p.startDate||'';
+  document.getElementById('pmEnd').value=p.endDate||p.date||'';
+  document.getElementById('pmResume').value=p.resume||'';
+  document.getElementById('pmMini').value=p.mini||'';
+  document.getElementById('projModal').dataset.editId=id;
+}
+function saveProj(){
+  const name=document.getElementById('pmName').value.trim();
+  if(!name)return alert('项目名称必填');
+  const data={name,type:document.getElementById('pmType').value,prio:document.getElementById('pmPrio').value,
+    startDate:document.getElementById('pmStart').value,endDate:document.getElementById('pmEnd').value,
+    resume:document.getElementById('pmResume').value.trim(),mini:document.getElementById('pmMini').value.trim()};
+  const eid=document.getElementById('projModal').dataset.editId;
+  if(eid){const p=S.projects.find(x=>x.id===eid);Object.assign(p,data);p.prog=calcProjProg(p);delete document.getElementById('projModal').dataset.editId}
+  else S.projects.push({id:uid(),...data,prog:0,tasks:[]});
+  save();closeModal('projModal');renderProj();renderHead();
+}
+function delProj(id){if(confirm('确定删除这个项目？子任务也会一起删除。')){S.projects=S.projects.filter(p=>p.id!==id);save();renderProj();renderHead()}}
+function viewProjRev(){switchPage('review');setRevTab('project')}
+
+/* ================= 子任务 ================= */
+function openTaskModal(projId){
+  _taskEdit={projId,taskId:null};
+  ['tmName','tmNote'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('tmStart').value='';
+  document.getElementById('tmEnd').value='';
+  document.getElementById('tmStatus').value='not_started';
+  document.getElementById('tmTitle').textContent='📋 添加子任务';
+  document.getElementById('taskModal').classList.add('show');
+}
+function editTaskModal(projId,taskId){
+  const p=S.projects.find(x=>x.id===projId);if(!p)return;
+  const t=(p.tasks||[]).find(x=>x.id===taskId);if(!t)return;
+  _taskEdit={projId,taskId};
+  document.getElementById('tmName').value=t.name;
+  document.getElementById('tmStart').value=t.startDate||'';
+  document.getElementById('tmEnd').value=t.endDate||'';
+  document.getElementById('tmStatus').value=t.status||'not_started';
+  document.getElementById('tmNote').value=t.note||'';
+  document.getElementById('tmTitle').textContent='📋 编辑子任务';
+  document.getElementById('taskModal').classList.add('show');
+}
+function saveTask(){
+  const name=document.getElementById('tmName').value.trim();
+  if(!name)return alert('任务名称必填');
+  const projId=_taskEdit.projId;if(!projId)return;
+  const p=S.projects.find(x=>x.id===projId);if(!p)return;
+  const data={name,startDate:document.getElementById('tmStart').value,endDate:document.getElementById('tmEnd').value,
+    status:document.getElementById('tmStatus').value,note:document.getElementById('tmNote').value.trim(),updatedAt:todayStr()};
+  if(_taskEdit.taskId){const t=(p.tasks||[]).find(x=>x.id===_taskEdit.taskId);if(t)Object.assign(t,data)}
+  else{if(!Array.isArray(p.tasks))p.tasks=[];p.tasks.push({id:uid(),...data})}
+  p.prog=calcProjProg(p);
+  save();closeModal('taskModal');renderProj();renderHead();
+}
+function delTask(projId,taskId){
+  if(!confirm('删除这个子任务？'))return;
+  const p=S.projects.find(x=>x.id===projId);if(!p)return;
+  p.tasks=(p.tasks||[]).filter(t=>t.id!==taskId);
+  p.prog=calcProjProg(p);
+  save();renderProj();renderHead();
+}
+function setTaskStatus(projId,taskId,status){
+  const p=S.projects.find(x=>x.id===projId);if(!p)return;
+  const t=(p.tasks||[]).find(x=>x.id===taskId);if(!t)return;
+  t.status=status;t.updatedAt=todayStr();
+  p.prog=calcProjProg(p);
+  save();renderProj();renderHead();
+}
+
+/* ================= 投递追踪 ================= */
+function renderApp(){
+  const cnt=k=>S.applications.filter(a=>a.status===k).length;
+  document.getElementById('sWait').textContent=cnt('wait');
+  document.getElementById('sSent').textContent=cnt('sent');
+  document.getElementById('sIntv').textContent=cnt('interview')+cnt('test');
+  document.getElementById('sOffer').textContent=cnt('offer');
+  document.getElementById('sReject').textContent=cnt('reject');
+  const sent=S.applications.filter(a=>a.status!=='wait').length;
+  const reached=S.applications.filter(a=>['test','interview','offer'].includes(a.status)).length;
+  document.getElementById('sRate').textContent=sent?Math.round(reached/sent*100)+'%':'--%';
+  const order={wait:0,sent:1,test:2,interview:3,offer:4,reject:5};
+  const arr=[...S.applications].sort((a,b)=>order[a.status]-order[b.status]||(a.nextDate||'9999')<(b.nextDate||'9999')?-1:1);
+  document.getElementById('appList').innerHTML=arr.map(a=>{
+    const[sn,sc]=STMAP[a.status];
+    const fits=[['氛围好',a.fit1],['做的事有价值',a.fit2],['成长/升值',a.fit3]].map(([n,v])=>`<span class="fit ${v?'yes':'no'}">${n}</span>`).join('');
+    let next='';
+    if(a.next||a.nextDate){const ov=a.nextDate&&daysBetween(todayStr(),a.nextDate)<0;
+      next=`<div class="app-next">⏰ 下一步：${esc(a.next||'跟进')} ${a.nextDate?`（${esc(a.nextDate)}${ov?' ⚠️已过期':''}）`:''}</div>`}
+    let evalBox='';
+    if(a.status==='offer'){const pass=S.criteria.filter(c=>c.on).length;
+      evalBox=`<div class="offer-eval">🧭 标准对照：硬性标准 ${pass}/${S.criteria.length} 条仍在清单上。收 Offer 前逐条核对：${S.criteria.filter(c=>c.on).map(c=>esc(c.name)).join('；')}</div>`}
+    const rv=a.resumeId?S.resumes.find(r=>r.id===a.resumeId):null;
+    return `<div class="app-item">
+      <div class="app-top">
+        <span class="app-co">${esc(a.company)}</span>
+        <span class="app-pos">${esc(a.position)}</span>
+        <span class="st ${sc}">${sn}</span>
+        ${rv?`<span class="tag t-type">📄 ${esc(rv.version)}</span>`:''}
+        <span style="flex:1"></span>
+        <button class="btn btn-xs btn-ghost" style="color:var(--bad)" onclick="delApp('${a.id}')">删除</button>
+      </div>
+      <div class="fit-tags">${fits}</div>
+      <div class="app-meta">${a.salary?`<span>💰 ${esc(a.salary)}</span>`:''}${a.channel?`<span>📡 ${esc(a.channel)}</span>`:''}${a.date?`<span>📅 ${esc(a.date)} 投递</span>`:''}</div>
+      ${next}${a.note?`<div class="app-note">📝 ${esc(a.note)}</div>`:''}
+      <div class="app-ops">
+        <label style="font-size:12px;color:var(--sub)">改状态：</label>
+        <select onchange="setAppStatus('${a.id}',this.value)">
+          ${Object.entries(STMAP).map(([k,[n]])=>`<option value="${k}" ${a.status===k?'selected':''}>${n}</option>`).join('')}
+        </select>
+        <button class="btn btn-xs btn-ghost" onclick="editApp('${a.id}')">编辑</button>
+      </div>
+      ${evalBox}
+    </div>`}).join('')||'<div class="card empty">还没有投递记录。今天先投 5 个符合标准的岗位 📮</div>';
+  renderHead();
+}
+function fillResumeSel(val){const sel=document.getElementById('amResume');sel.innerHTML='<option value="">未指定</option>'+S.resumes.map(r=>`<option value="${r.id}" ${val===r.id?'selected':''}>${esc(r.version)}</option>`).join('')}
+function openAppModal(){
+  ['amCo','amPos','amSalary','amChannel','amNext','amNote'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('amDate').value=todayStr();
+  document.getElementById('amStatus').value='wait';
+  document.getElementById('amNextDate').value='';
+  ['amFit1','amFit2','amFit3'].forEach(i=>document.getElementById(i).checked=true);
+  fillResumeSel('');
+  document.getElementById('appModal').classList.add('show');
+}
+function editApp(id){
+  const a=S.applications.find(x=>x.id===id);if(!a)return;openAppModal();
+  document.getElementById('amCo').value=a.company;document.getElementById('amPos').value=a.position;
+  document.getElementById('amSalary').value=a.salary||'';document.getElementById('amChannel').value=a.channel||'';
+  document.getElementById('amDate').value=a.date||'';document.getElementById('amStatus').value=a.status;
+  document.getElementById('amNext').value=a.next||'';document.getElementById('amNextDate').value=a.nextDate||'';
+  document.getElementById('amNote').value=a.note||'';
+  document.getElementById('amFit1').checked=!!a.fit1;document.getElementById('amFit2').checked=!!a.fit2;document.getElementById('amFit3').checked=!!a.fit3;
+  fillResumeSel(a.resumeId||'');
+  document.getElementById('appModal').dataset.editId=id;
+}
+function saveApp(){
+  const company=document.getElementById('amCo').value.trim();
+  const position=document.getElementById('amPos').value.trim();
+  if(!company||!position)return alert('公司和职位必填');
+  const data={company,position,salary:document.getElementById('amSalary').value.trim(),
+    channel:document.getElementById('amChannel').value.trim(),date:document.getElementById('amDate').value,
+    status:document.getElementById('amStatus').value,next:document.getElementById('amNext').value.trim(),
+    nextDate:document.getElementById('amNextDate').value,note:document.getElementById('amNote').value.trim(),
+    resumeId:document.getElementById('amResume').value,
+    fit1:document.getElementById('amFit1').checked,fit2:document.getElementById('amFit2').checked,fit3:document.getElementById('amFit3').checked};
+  const eid=document.getElementById('appModal').dataset.editId;
+  if(eid){Object.assign(S.applications.find(x=>x.id===eid),data);delete document.getElementById('appModal').dataset.editId}
+  else S.applications.push({id:uid(),...data});
+  save();closeModal('appModal');renderApp();renderWeeklyGoals();renderRv();renderCompanies();
+}
+function setAppStatus(id,st){const a=S.applications.find(x=>x.id===id);if(a){a.status=st;save();renderApp();if(st==='offer')alert('🎉 恭喜！收 Offer 前记得用「求职标准清单」逐条对照，别冲动。')}}
+function delApp(id){if(confirm('确定删除这条投递记录？')){S.applications=S.applications.filter(a=>a.id!==id);save();renderApp();renderWeeklyGoals();renderCompanies()}}
+
+/* ================= 每周目标 ================= */
+function renderWeeklyGoals(){
+  const wk=weekKey();
+  document.getElementById('weekLabel').textContent='当前：'+wk;
+  const ga=S.weekly.goalApp||25,gp=S.weekly.goalProj||6;
+  document.getElementById('wkGoalApp').value=ga;
+  document.getElementById('wkGoalProj').value=gp;
+  const wkApps=S.applications.filter(a=>a.date&&weekKey(a.date+'T00:00:00')===wk&&a.status!=='wait').length;
+  const wkProj=Object.keys(S.checkins).filter(d=>weekKey(d+'T00:00:00')===wk).length;
+  document.getElementById('wkAppTxt').textContent=wkApps+' / '+ga;
+  document.getElementById('wkProjTxt').textContent=wkProj+' / '+gp;
+  document.getElementById('wkAppBar').style.width=Math.min(100,wkApps/Math.max(1,ga)*100)+'%';
+  document.getElementById('wkProjBar').style.width=Math.min(100,wkProj/Math.max(1,gp)*100)+'%';
+}
+function setWeeklyGoal(){S.weekly.goalApp=+document.getElementById('wkGoalApp').value||0;S.weekly.goalProj=+document.getElementById('wkGoalProj').value||0;save();renderWeeklyGoals()}
+
+/* ================= 复盘中心 ================= */
+function renderRev(){
+  renderWeeklyGoals();
+  document.querySelectorAll('#revTabs .rev-tab').forEach(b=>b.classList.toggle('on',b.dataset.type===_revTab));
+  let arr=[...S.reviews];
+  let hint='';
+  if(_revTab==='project'){
+    /* 项目复盘：累积该项目所有历史复盘——含每日复盘里关联了项目的 */
+    arr=arr.filter(r=>r.projectId&&(r.type==='project'||r.type==='daily'));
+    hint='<div class="rev-hint">📎 这里累积所有关联了项目的复盘（含每日复盘里选了项目的），一直保留历史记录</div>';
+  }else if(_revTab==='daily'){
+    /* 每日复盘：只看今天的，翻篇的内容去「项目复盘」和「全部」里找 */
+    arr=arr.filter(r=>r.type==='daily'&&r.date===todayStr());
+    hint='<div class="rev-hint">☀️ 只显示今天的每日复盘。昨天的已翻篇；关联了项目的历史记录在「项目复盘」里永久保留</div>';
+  }else if(_revTab!=='all'){
+    arr=arr.filter(r=>r.type===_revTab);
+  }
+  arr.sort((a,b)=>(b.date||'')<(a.date||'')?-1:1);
+  document.getElementById('revList').innerHTML=hint+arr.map(r=>{
+    const[tn,tc]=REV_TYPE[r.type]||REV_TYPE.daily;
+    let title='',body='';
+    if(r.type==='interview'){
+      const stars='★'.repeat(+r.rating||0)+'☆'.repeat(5-(+r.rating||0));
+      title=`<span style="font-weight:800;font-size:15px">${esc(r.company||'')}</span> <span class="iv-round">${esc(r.round||'')}</span> ${r.position?`<span style="font-size:13px;color:var(--sub)">${esc(r.position)}</span>`:''} <span class="stars">${stars}</span>`;
+      const qs=(r.questions||[]).filter(q=>q.q||q.a||q.better);
+      body=qs.map((q,i)=>`<div class="iv-q"><div class="qq">${i+1}. ${esc(q.q||'')}</div>${q.a?`<div class="qa">我的回答：${esc(q.a)}</div>`:''}${q.better?`<div class="qb">✏️ 更好的回答：${esc(q.better)}</div>`:''}</div>`).join('');
+      if(r.takeaway)body+=`<div class="iv-take">💡 ${esc(r.takeaway)}</div>`;
+    }else if(r.type==='weekly'){
+      title=`${r.aiGenerated?'🤖 AI 周总结':'📊 周总结'} <span class="rev-date">${esc(r.date)}</span>`;
+      body=`<div class="rev-content" style="background:var(--ok-soft);border:1px solid #a7f3d0;border-radius:10px;padding:12px">${esc(r.content)}</div>`;
+    }else{
+      const proj=r.projectId?S.projects.find(p=>p.id===r.projectId):null;
+      const task=proj&&r.taskId?(proj.tasks||[]).find(t=>t.id===r.taskId):null;
+      let link='';
+      if(proj)link+=` · 📎 ${esc(proj.name)}`;
+      if(task)link+=` / ${esc(task.name)}`;
+      title=`<span class="rev-date">${esc(r.date)}</span>${link}`;
+      body=r.content?`<div class="rev-content">${esc(r.content)}</div>`:'';
+    }
+    return `<div class="rev-card">
+      <div class="rev-top">
+        <span class="rt-badge ${tc}">${tn}</span>
+        ${title}
+        <span style="flex:1"></span>
+        <button class="btn btn-xs btn-ghost" onclick="editRev('${r.id}')">编辑</button>
+        <button class="btn btn-xs btn-ghost" style="color:var(--bad)" onclick="delRev('${r.id}')">删除</button>
+      </div>
+      ${body}
+    </div>`}).join('')+(arr.length?'':'<div class="card empty">'+(_revTab==='daily'?'今天还没写每日复盘，趁热记一笔 📝':_revTab==='project'?'还没有关联项目的复盘。写复盘时选一个项目，历史会一直留在这里 📎':'还没有复盘记录。每天花 5 分钟记一笔，周末 AI 帮你总结 📝')+'</div>');
+}
+function setRevTab(type){_revTab=type;renderRev()}
+function openRevModal(type){
+  document.getElementById('rmType').value=type||'daily';
+  document.getElementById('rmDate').value=todayStr();
+  document.getElementById('rmContent').value='';
+  ['rmCo','rmPos','rmTake'].forEach(i=>document.getElementById(i).value='');
+  const rs=document.getElementById('rmRound');rs.innerHTML=ROUND.map(r=>`<option>${r}</option>`).join('');
+  document.getElementById('rmRate').value='3';
+  _revQs=[{q:'',a:'',better:''}];renderRevQ();
+  fillRevProjSel('');
+  fillRevTaskSel();
+  toggleRevFields();
+  document.getElementById('rmTitle').textContent='📝 新建复盘';
+  document.getElementById('revModal').classList.add('show');
+}
+function toggleRevFields(){
+  const type=document.getElementById('rmType').value;
+  const showContent=type!=='interview';
+  const showInterview=type==='interview';
+  document.getElementById('revContentRow').style.display=showContent?'':'none';
+  document.getElementById('revInterviewFields').style.display=showInterview?'':'none';
+  if(type==='project'){document.getElementById('rmProjLabel').textContent='关联项目 *'}
+  else{document.getElementById('rmProjLabel').textContent='关联项目（可选）'}
+  if(showContent&&type==='daily'){document.getElementById('rmContentLabel').textContent='复盘内容'}
+  else if(showContent&&type==='project'){document.getElementById('rmContentLabel').textContent='项目复盘内容'}
+}
+function fillRevProjSel(val){
+  const sel=document.getElementById('rmProj');
+  sel.innerHTML='<option value="">无</option>'+S.projects.map(p=>`<option value="${p.id}" ${val===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
+}
+function fillRevTaskSel(){
+  const projId=document.getElementById('rmProj').value;
+  const sel=document.getElementById('rmTask');
+  if(!projId){sel.innerHTML='<option value="">无</option>';return}
+  const p=S.projects.find(x=>x.id===projId);
+  const tasks=(p&&(p.tasks||[]))||[];
+  sel.innerHTML='<option value="">无</option>'+tasks.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+}
+function renderRevQ(){
+  document.getElementById('rmQBox').innerHTML=_revQs.map((q,i)=>`<div class="qrow">
+    <div class="qlbl">第 ${i+1} 题 <button class="btn btn-xs btn-ghost" style="float:right;color:var(--bad)" onclick="delRevQ(${i})">删除</button></div>
+    <textarea placeholder="问题：如「讲讲你做过最有挑战的项目」" oninput="_revQs[${i}].q=this.value">${esc(q.q)}</textarea>
+    <textarea style="margin-top:6px" placeholder="我当时这么答的……" oninput="_revQs[${i}].a=this.value">${esc(q.a)}</textarea>
+    <textarea style="margin-top:6px" placeholder="更好的回答（事后复盘改进版）" oninput="_revQs[${i}].better=this.value">${esc(q.better)}</textarea>
+  </div>`).join('');
+}
+function addRevQ(){_revQs.push({q:'',a:'',better:''});renderRevQ()}
+function delRevQ(i){if(_revQs.length>1){_revQs.splice(i,1);renderRevQ()}}
+function editRev(id){
+  const r=S.reviews.find(x=>x.id===id);if(!r)return;
+  openRevModal(r.type);
+  document.getElementById('rmType').value=r.type;
+  document.getElementById('rmDate').value=r.date||todayStr();
+  toggleRevFields();
+  fillRevProjSel(r.projectId||'');
+  if(r.projectId)fillRevTaskSel();
+  if(r.taskId)document.getElementById('rmTask').value=r.taskId;
+  if(r.type==='interview'){
+    document.getElementById('rmCo').value=r.company||'';
+    document.getElementById('rmPos').value=r.position||'';
+    document.getElementById('rmRound').value=r.round||ROUND[0];
+    document.getElementById('rmRate').value=r.rating||3;
+    document.getElementById('rmTake').value=r.takeaway||'';
+    _revQs=(r.questions&&r.questions.length)?r.questions.map(q=>({...q})):[{q:'',a:'',better:''}];
+    renderRevQ();
+  }else{
+    document.getElementById('rmContent').value=r.content||'';
+  }
+  document.getElementById('rmTitle').textContent='📝 编辑复盘';
+  document.getElementById('revModal').dataset.editId=id;
+}
+function saveRev(){
+  const type=document.getElementById('rmType').value;
+  const date=document.getElementById('rmDate').value||todayStr();
+  const projectId=document.getElementById('rmProj').value||null;
+  const taskId=document.getElementById('rmTask').value||null;
+  let data={type,date,projectId,taskId,content:''};
+  if(type==='interview'){
+    data.company=document.getElementById('rmCo').value.trim();
+    if(!data.company)return alert('公司必填');
+    data.position=document.getElementById('rmPos').value.trim();
+    data.round=document.getElementById('rmRound').value;
+    data.rating=+document.getElementById('rmRate').value;
+    data.takeaway=document.getElementById('rmTake').value.trim();
+    data.questions=_revQs.filter(q=>q.q||q.a||q.better);
+  }else{
+    data.content=document.getElementById('rmContent').value.trim();
+    if(type==='project'&&!projectId)return alert('项目复盘必须关联项目');
+    if(!data.content)return alert('复盘内容不能为空');
+  }
+  const eid=document.getElementById('revModal').dataset.editId;
+  if(eid){Object.assign(S.reviews.find(x=>x.id===eid),data);delete document.getElementById('revModal').dataset.editId}
+  else S.reviews.push({id:uid(),...data});
+  save();closeModal('revModal');renderRev();
+}
+function delRev(id){if(confirm('删除这条复盘记录？')){S.reviews=S.reviews.filter(x=>x.id!==id);save();renderRev()}}
+function generateWeeklySummary(){
+  const wk=weekKey();
+  const existing=S.reviews.find(r=>r.type==='weekly'&&r.date===wk);
+  if(existing&&!confirm('本周已有总结，是否重新生成？（会覆盖现有内容）'))return;
+  let s='';
+  /* 项目进展 */
+  s+='【项目进展】\n';
+  S.projects.forEach(p=>{
+    const tasks=p.tasks||[];const prog=calcProjProg(p);
+    if(tasks.length){
+      const c=tasks.filter(t=>t.status==='completed').length;
+      const st=calcProjStatus(p);
+      const bh=tasks.filter(t=>taskEffStatus(t)==='behind');
+      const bl=tasks.filter(t=>t.status==='blocked');
+      const ip=tasks.filter(t=>t.status==='in_progress');
+      s+=`• ${p.name}: ${c}/${tasks.length} 完成 (${prog}%) [${st.label}]\n`;
+      if(bh.length)s+=`  ⚠️ 落后(自动判定): ${bh.map(t=>t.name).join('、')}\n`;
+      if(bl.length)s+=`  ⛔ 阻塞: ${bl.map(t=>t.name).join('、')}\n`;
+      if(ip.length)s+=`  🔄 进行中: ${ip.map(t=>t.name).join('、')}\n`;
+    }else{
+      s+=`• ${p.name}: ${prog}%\n`;
+    }
+  });
+  /* 投递 */
+  const wkApps=S.applications.filter(a=>a.date&&weekKey(a.date+'T00:00:00')===wk);
+  s+='\n【投递情况】\n';
+  s+=`• 本周投递: ${wkApps.length} 份\n`;
+  const sent=S.applications.filter(a=>a.status!=='wait').length;
+  const reached=S.applications.filter(a=>['test','interview','offer'].includes(a.status)).length;
+  s+=`• 累计约面率: ${sent?Math.round(reached/sent*100):0}%\n`;
+  /* 面试复盘 */
+  const wkIv=S.reviews.filter(r=>r.type==='interview'&&weekKey(r.date+'T00:00:00')===wk);
+  if(wkIv.length){
+    s+='\n【面试复盘】\n';
+    wkIv.forEach(iv=>{
+      const stars='★'.repeat(iv.rating||0)+'☆'.repeat(5-(iv.rating||0));
+      s+=`• ${iv.company} (${iv.round||'面试'}): ${stars}`;
+      if(iv.takeaway)s+=` - ${iv.takeaway}`;
+      s+='\n';
+    });
+  }
+  /* 时间分配 */
+  const sums={};TIMETYPES.forEach(t=>sums[t]=0);let wt=0;
+  Object.entries(S.timelogs).forEach(([d,list])=>{if(weekKey(d+'T00:00:00')===wk)(list||[]).forEach(x=>{if(sums[x.type]!==undefined)sums[x.type]+=(+x.mins||0);wt+=+x.mins||0})});
+  if(wt>0){
+    s+='\n【时间分配】\n';
+    s+=`• 总计 ${(wt/60).toFixed(1)} 小时\n`;
+    Object.entries(sums).filter(([_,v])=>v>0).sort((a,b)=>b[1]-a[1]).forEach(([t,v])=>{s+=`  ${t}: ${(v/60).toFixed(1)}h (${Math.round(v/wt*100)}%)\n`});
+  }
+  /* 每日复盘 */
+  const dr=S.reviews.filter(r=>r.type==='daily'&&weekKey(r.date+'T00:00:00')===wk);
+  if(dr.length){
+    s+='\n【每日复盘要点】\n';
+    dr.forEach(r=>{const c=r.content.length>50?r.content.slice(0,50)+'...':r.content;s+=`• ${r.date}: ${c}\n`});
+  }
+  /* 项目复盘 */
+  const pr=S.reviews.filter(r=>r.type==='project'&&weekKey(r.date+'T00:00:00')===wk);
+  if(pr.length){
+    s+='\n【项目复盘】\n';
+    pr.forEach(r=>{const proj=S.projects.find(p=>p.id===r.projectId);const c=r.content.length>50?r.content.slice(0,50)+'...':r.content;s+=`• ${proj?proj.name:'项目'}: ${c}\n`});
+  }
+  /* 建议 */
+  s+='\n【下周建议】\n';
+  const bt=[];S.projects.forEach(p=>{(p.tasks||[]).forEach(t=>{if(taskEffStatus(t)==='behind'||t.status==='blocked')bt.push(`${p.name}→${t.name}`)})});
+  if(bt.length)s+=`• 优先解决 ${bt.length} 个落后/阻塞任务\n`;
+  if(wkApps.length<(S.weekly.goalApp||25))s+=`• 投递未达标: ${wkApps.length}/${S.weekly.goalApp}\n`;
+  if(wkIv.length===0)s+='• 本周无面试，继续投递+推进项目\n';
+  s+='• 把项目成果更新到简历\n';
+  s+='• 复习面试题库，准备下周面试\n';
+  if(existing){existing.content=s;existing.aiGenerated=true}
+  else S.reviews.push({id:uid(),type:'weekly',date:wk,content:s,projectId:null,taskId:null,aiGenerated:true});
+  save();_revTab='weekly';renderRev();
+  alert('🤖 AI 周总结已生成！可在「周总结」标签查看和编辑。');
+}
+
+/* ================= 求职标准 ================= */
+function renderCrit(){
+  document.getElementById('critList').innerHTML=S.criteria.map(c=>
+    `<div class="crit">
+      <input type="checkbox" ${c.on?'checked':''} onchange="toggleCrit('${c.id}')">
+      <div class="ct"><div class="cn">${esc(c.name)}</div>${c.desc?`<div class="cd">${esc(c.desc)}</div>`:''}</div>
+      <button class="btn btn-xs btn-ghost" style="color:var(--bad)" onclick="delCrit('${c.id}')">删除</button>
+    </div>`).join('')||'<div class="empty">还没有标准。想想什么工作对你来说是「好工作」</div>';
+}
+function toggleCrit(id){const c=S.criteria.find(x=>x.id===id);if(c){c.on=!c.on;save();renderCrit()}}
+function delCrit(id){if(confirm('删除这条标准？')){S.criteria=S.criteria.filter(c=>c.id!==id);save();renderCrit()}}
+function openCritModal(){document.getElementById('cmName').value='';document.getElementById('cmDesc').value='';document.getElementById('critModal').classList.add('show')}
+function saveCrit(){const n=document.getElementById('cmName').value.trim();if(!n)return alert('标准名称必填');S.criteria.push({id:uid(),name:n,desc:document.getElementById('cmDesc').value.trim(),on:true});save();closeModal('critModal');renderCrit()}
+
+/* ================= 公司调研卡 ================= */
+function renderRs(){
+  const arr=[...S.research].sort((a,b)=>(b.date||'')<(a.date||'')?-1:1);
+  document.getElementById('rsList').innerHTML=arr.map(r=>`<div class="rs-item">
+    <div class="iv-head"><span class="rs-co">${esc(r.company)}</span>${r.date?`<span style="font-size:12px;color:var(--sub);margin-left:auto">${esc(r.date)}</span>`:''}
+      <button class="btn btn-xs btn-ghost" style="color:var(--bad)" onclick="delRs('${r.id}')">删除</button></div>
+    ${r.biz?`<div class="rs-row"><b>业务方向</b>${esc(r.biz)}</div>`:''}
+    ${r.tech?`<div class="rs-row"><b>技术栈</b>${esc(r.tech)}</div>`:''}
+    ${r.scale?`<div class="rs-row"><b>团队/口碑</b>${esc(r.scale)}</div>`:''}
+    ${r.culture?`<div class="rs-row"><b>工作氛围</b>${esc(r.culture)}</div>`:''}
+    ${r.whyWant?`<div class="rs-want">✅ 为什么想去：${esc(r.whyWant)}</div>`:''}
+    ${r.redFlag?`<div class="rs-flag">⚠️ 风险点：${esc(r.redFlag)}</div>`:''}
+    ${r.source?`<div class="rs-row" style="font-size:12px;color:var(--sub)"><b>来源</b>${esc(r.source)}</div>`:''}
+    <div class="app-ops"><button class="btn btn-xs btn-ghost" onclick="editRs('${r.id}')">编辑</button></div>
+  </div>`).join('')||'<div class="card empty">还没调研过任何公司。投递前花 10 分钟查一查，面试有料、还能判断是否符合标准 🔍</div>';
+}
+function openRsModal(){['rsCo','rsBiz','rsTech','rsScale','rsCulture','rsWant','rsFlag','rsSrc'].forEach(i=>document.getElementById(i).value='');document.getElementById('rsDate').value=todayStr();document.getElementById('rsModal').classList.add('show')}
+function editRs(id){const r=S.research.find(x=>x.id===id);if(!r)return;openRsModal();document.getElementById('rsCo').value=r.company;document.getElementById('rsDate').value=r.date||'';document.getElementById('rsBiz').value=r.biz||'';document.getElementById('rsTech').value=r.tech||'';document.getElementById('rsScale').value=r.scale||'';document.getElementById('rsCulture').value=r.culture||'';document.getElementById('rsWant').value=r.whyWant||'';document.getElementById('rsFlag').value=r.redFlag||'';document.getElementById('rsSrc').value=r.source||'';document.getElementById('rsModal').dataset.editId=id}
+function saveRs(){const company=document.getElementById('rsCo').value.trim();if(!company)return alert('公司必填');const data={company,date:document.getElementById('rsDate').value,biz:document.getElementById('rsBiz').value.trim(),tech:document.getElementById('rsTech').value.trim(),scale:document.getElementById('rsScale').value.trim(),culture:document.getElementById('rsCulture').value.trim(),whyWant:document.getElementById('rsWant').value.trim(),redFlag:document.getElementById('rsFlag').value.trim(),source:document.getElementById('rsSrc').value.trim()};const eid=document.getElementById('rsModal').dataset.editId;if(eid){Object.assign(S.research.find(x=>x.id===eid),data);delete document.getElementById('rsModal').dataset.editId}else S.research.push({id:uid(),...data});save();closeModal('rsModal');renderRs();renderCompanies()}
+function delRs(id){if(confirm('删除这条调研卡？')){S.research=S.research.filter(x=>x.id!==id);save();renderRs();renderCompanies()}}
+
+/* ================= 简历版本管理 ================= */
+function renderRv(){
+  const arr=[...S.resumes].sort((a,b)=>(b.date||'')<(a.date||'')?-1:1);
+  document.getElementById('rvList').innerHTML=arr.map(r=>{
+    const apps=S.applications.filter(a=>a.resumeId===r.id);
+    const reached=apps.filter(a=>['test','interview','offer'].includes(a.status)).length;
+    const rate=apps.length?Math.round(reached/apps.length*100)+'%':'--';
+    return `<div class="rv-item">
+      <div class="iv-head"><span class="rv-ver">${esc(r.version)}</span>${r.targetRole?`<span style="font-size:13px;color:var(--sub)">→ ${esc(r.targetRole)}</span>`:''}
+        ${r.date?`<span style="font-size:12px;color:var(--sub);margin-left:auto">${esc(r.date)}</span>`:''}
+        <button class="btn btn-xs btn-ghost" style="color:var(--bad)" onclick="delRv('${r.id}')">删除</button></div>
+      ${r.changes?`<div class="rv-changes">📝 ${esc(r.changes)}</div>`:''}
+      <div class="rv-co">📮 该版本已投 ${apps.length} 家 · 约面 <b style="color:var(--pri)">${reached}</b> 家 · 约面率 <span class="rv-rate">${rate}</span></div>
+      <div class="app-ops"><button class="btn btn-xs btn-ghost" onclick="editRv('${r.id}')">编辑</button></div>
+    </div>`}).join('')||'<div class="card empty">还没有简历版本。不同岗位用不同简历，记下每版改了什么，用数据说话——哪版更管用 📄</div>';
+}
+function openRvModal(){['rvVer','rvRole','rvChanges'].forEach(i=>document.getElementById(i).value='');document.getElementById('rvDate').value=todayStr();document.getElementById('rvModal').classList.add('show')}
+function editRv(id){const r=S.resumes.find(x=>x.id===id);if(!r)return;openRvModal();document.getElementById('rvVer').value=r.version;document.getElementById('rvRole').value=r.targetRole||'';document.getElementById('rvChanges').value=r.changes||'';document.getElementById('rvDate').value=r.date||'';document.getElementById('rvModal').dataset.editId=id}
+function saveRv(){const version=document.getElementById('rvVer').value.trim();if(!version)return alert('版本名必填');const data={version,targetRole:document.getElementById('rvRole').value.trim(),changes:document.getElementById('rvChanges').value.trim(),date:document.getElementById('rvDate').value};const eid=document.getElementById('rvModal').dataset.editId;if(eid){Object.assign(S.resumes.find(x=>x.id===eid),data);delete document.getElementById('rvModal').dataset.editId}else S.resumes.push({id:uid(),...data});save();closeModal('rvModal');renderRv()}
+function delRv(id){if(confirm('删除这个简历版本？投递记录里的关联会变成「未指定」，但不会删除投递。')){S.resumes=S.resumes.filter(x=>x.id!==id);save();renderRv();renderApp()}}
+
+/* ================= 每日时间记录 ================= */
+function renderTL(){
+  const t=todayStr();
+  document.getElementById('tlDate').textContent='今天 · '+t;
+  const ts=document.getElementById('tlType');ts.innerHTML=TIMETYPES.map(x=>`<option>${x}</option>`).join('');
+  const items=S.timelogs[t]||[];
+  const total=items.reduce((s,x)=>s+(+x.mins||0),0);
+  document.getElementById('tlTodayTotal').textContent=total;
+  document.getElementById('tlToday').innerHTML=items.map((x,i)=>`<div class="tl-row">
+    <span class="ttype">${esc(x.type)}</span><span class="tmins">${x.mins}min</span>
+    <span class="tnote">${esc(x.note||'')}</span>
+    <button class="tdel" onclick="delTL(${i})">✕</button>
+  </div>`).join('')||'<div class="empty" style="padding:14px">今天还没记录。投了几个岗、推进了什么，记一笔，周末看时间花在哪 ⏱️</div>';
+  const wk=weekKey();const sums={};TIMETYPES.forEach(t=>sums[t]=0);
+  Object.entries(S.timelogs).forEach(([d,list])=>{if(weekKey(d+'T00:00:00')===wk)(list||[]).forEach(x=>{if(sums[x.type]!==undefined)sums[x.type]+=(+x.mins||0)})});
+  const max=Math.max(1,...Object.values(sums));const weekTotal=Object.values(sums).reduce((a,b)=>a+b,0);
+  document.getElementById('tlWeek').innerHTML=TIMETYPES.map(t=>`<div class="tl-bar">
+    <span class="lbl">${t}</span>
+    <div class="track"><div class="fill" style="width:${sums[t]/max*100}%;background:${TIMECOLOR[t]}"></div></div>
+    <span class="val">${sums[t]}min</span>
+  </div>`).join('')+(weekTotal?`<div style="font-size:13px;color:var(--sub);margin-top:4px">本周累计 <b style="color:var(--acc)">${weekTotal}</b> 分钟 ≈ ${(weekTotal/60).toFixed(1)} 小时</div>`:'');
+}
+function addTL(){const type=document.getElementById('tlType').value,mins=+document.getElementById('tlMins').value;if(!mins||mins<=0)return alert('分钟数要大于 0');const note=document.getElementById('tlNote').value.trim();const t=todayStr();S.timelogs[t]=S.timelogs[t]||[];S.timelogs[t].push({type,mins,note});save();document.getElementById('tlMins').value=30;document.getElementById('tlNote').value='';renderTL()}
+function delTL(i){const t=todayStr();if(S.timelogs[t]){S.timelogs[t].splice(i,1);if(!S.timelogs[t].length)delete S.timelogs[t];save();renderTL()}}
+
+/* ================= 弹窗/导入导出 ================= */
+function closeModal(id){document.getElementById(id).classList.remove('show');delete document.getElementById(id).dataset.editId}
+document.querySelectorAll('.modal-mask').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-mask.show').forEach(m=>closeModal(m.id))});
+/* iOS：弹窗打开时锁定背景滚动 */
+let _lockY=0;
+function _syncScrollLock(){
+  const open=document.querySelector('.modal-mask.show');
+  if(open&&!document.body.classList.contains('no-scroll')){_lockY=window.scrollY;document.body.classList.add('no-scroll');document.body.style.top=(-_lockY)+'px'}
+  else if(!open&&document.body.classList.contains('no-scroll')){document.body.classList.remove('no-scroll');document.body.style.top='';window.scrollTo(0,_lockY)}
+}
+const _mo=new MutationObserver(_syncScrollLock);
+document.querySelectorAll('.modal-mask').forEach(m=>_mo.observe(m,{attributes:true,attributeFilter:['class']}));
+function exportData(){
+  const data=JSON.stringify(S,null,2);const fname='求职作战台-'+todayStr()+'.json';
+  const file=new File([data],fname,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:'求职作战台数据备份'}).catch(()=>{});
+  }else{
+    const blob=new Blob([data],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;a.click();
+  }
+}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.projects||!d.criteria)throw 0;S=d;ensureSchema();save();renderAll();alert('导入成功 ✅')}catch(err){alert('文件格式不对，导入失败')}};r.readAsText(f);e.target.value=''}
+function resetAll(){if(confirm('⚠️ 将清空所有数据并恢复初始示例，确定？')){localStorage.removeItem(KEY);load();renderAll()}}
+
+/* ================= 页面切换 ================= */
+function switchPage(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('page-active'));
+  const sec=document.getElementById(id);
+  if(sec)sec.classList.add('page-active');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.page===id));
+  window.scrollTo(0,0);
+}
+function renderQuickNav(){
+  const items=[
+    {page:'advantage',icon:'💪',name:'优势项目',sub:S.projects.filter(p=>calcProjProg(p)<100).length+' 个进行中'},
+    {page:'apply',icon:'📮',name:'投递追踪',sub:S.applications.length+' 份投递'},
+    {page:'review',icon:'📝',name:'复盘中心',sub:S.reviews.length+' 条记录'},
+    {page:'criteria',icon:'🧭',name:'求职标准',sub:S.criteria.filter(c=>c.on).length+' 条标准'},
+    {page:'research',icon:'🔍',name:'公司调研',sub:S.research.length+' 家公司'},
+    {page:'resume',icon:'📄',name:'简历版本',sub:S.resumes.length+' 个版本'},
+    {page:'timelog',icon:'⏱️',name:'时间记录',sub:(()=>{const t=todayStr();const tl=S.timelogs[t]||[];return tl.reduce((s,x)=>s+(+x.mins||0),0)+' 分钟今日'})()}
+  ];
+  document.getElementById('quickNav').innerHTML=items.map(i=>`<div class="qn-card" onclick="switchPage('${i.page}')">
+    <div class="qn-icon">${i.icon}</div>
+    <div class="qn-name">${i.name}</div>
+    <div class="qn-sub">${i.sub}</div>
+  </div>`).join('');
+}
+
+function renderCompanies(){const set=new Set();S.applications.forEach(a=>a.company&&set.add(a.company));S.reviews.forEach(r=>r.type==='interview'&&r.company&&set.add(r.company));S.research.forEach(r=>r.company&&set.add(r.company));document.getElementById('appCompanies').innerHTML=[...set].map(c=>`<option value="${esc(c)}">`).join('')}
+function renderAll(){renderToday();renderProj();renderApp();renderRev();renderCrit();renderRs();renderRv();renderTL();renderCompanies();renderQuickNav()}
+load();renderAll();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
