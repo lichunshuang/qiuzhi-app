@@ -1,5 +1,5 @@
 /* 求职作战台离线缓存：装进主屏幕后无网也能打开 */
-const CACHE = 'qzzt-v2';
+const CACHE = 'qzzt-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
